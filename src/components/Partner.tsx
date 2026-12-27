@@ -31,7 +31,10 @@ export default function Partner() {
         </div>
 
         {partner.image.src && (
-          <PlaceholderImage src={partner.image.src} alt={partner.image.alt} className={styles.image} />
+          <figure className={styles.figure}>
+            <PlaceholderImage src={partner.image.src} alt={partner.image.alt} className={styles.image} />
+            {partner.image.credit && <figcaption className={styles.credit}>{partner.image.credit}</figcaption>}
+          </figure>
         )}
       </div>
     </section>

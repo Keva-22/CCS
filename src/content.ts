@@ -17,17 +17,16 @@
    OFFENE PLATZHALTER (alles in [eckigen Klammern] muss noch ersetzt werden):
    • [PREIS]               → Preis der Trinkflasche         (siehe: shop)
    • Fahrer                → Namen, Kurzinfos, Fotos        (siehe: riders)
-   • Werkstattfoto         → Foto von Martino Cycling       (siehe: partner)
-   • Impressum             → Name, Anschrift, E-Mail …      (siehe: imprint)
+   • [E-MAIL-ADRESSE]      → fehlt noch im Impressum        (siehe: imprint)
    • Entwurfstexte        → markiert mit  // TODO: Text prüfen
 
    ⚠️ CHECKLISTE VOR DEM ÖFFENTLICHMACHEN (Link teilen, auf Instagram posten …):
-   [ ] IMPRESSUM ausfüllen und  visible.imprint: true  setzen.
+   [ ] IMPRESSUM: E-Mail eintragen und  visible.imprint: true  setzen.
        Pflicht für jede Website in Österreich (§ 25 MedienG, § 5 ECG) –
        ohne Impressum drohen Verwaltungsstrafen.
    [ ] Alle Entwurfstexte (// TODO: Text prüfen) gelesen und angepasst.
-   [ ] Alle auf den Fotos sind einverstanden, auf der Website zu erscheinen.
-   [ ] Martino ist einverstanden, dass wir das Bike-Bild verwenden.
+   [x] Alle auf den Fotos sind einverstanden, auf der Website zu erscheinen.
+   [x] Martino ist einverstanden, dass wir das Bike-Bild und das Werkstattfoto verwenden.
    ===================================================================== */
 
 export type Rider = {
@@ -200,9 +199,12 @@ export const partner = {
   // TODO: Text prüfen
   text: 'Martino Cycling ist Marke und Teamwerkstatt von CCS und eng mit dem Team verbunden. Hier werden unsere Räder betreut, damit wir sorgenfrei unterwegs sind.',
   buttonLabel: 'Zur Website von Martino Cycling',
-  // Werkstattfoto: als partner-1.jpg in public/images/ legen und hier 'images/partner-1.jpg' eintragen.
-  // Solange src leer ist, zeigt die Sektion nur den Text.
-  image: { src: '', alt: 'Werkstatt von Martino Cycling' },
+  // Werkstattfoto von martino-cycling.at. Ist src leer, zeigt die Sektion nur den Text.
+  image: {
+    src: 'images/partner-1.jpg',
+    alt: 'Werkstatt von Martino Cycling am Hildmannplatz in Salzburg',
+    credit: 'Foto: Michael Preschl Photography', // Fotografen-Nachweis laut Impressum von Martino Cycling
+  },
 };
 
 /* ---------- 8. Galerie ----------
@@ -225,18 +227,17 @@ export const gallery: {
 };
 
 /* ---------- Impressum (steht im Footer) ----------
-   Pflichtangaben für Websites in Österreich. Welche Zeilen nötig sind, hängt davon ab,
-   ob CCS ein eingetragener Verein ist: Wenn nicht, die Zeilen „ZVR-Zahl“ und
-   „Vertretungsbefugt“ einfach komplett löschen (die ganze Zeile { … },). */
+   Pflichtangaben für Websites in Österreich.
+   Falls CCS ein eingetragener Verein wird, zwei Zeilen ergänzen:
+     { label: 'ZVR-Zahl', value: '…' },
+     { label: 'Vertretungsbefugt', value: 'Name, Funktion' }, */
 export const imprint = {
   title: 'Impressum',
   legalBasis: 'Informationen und Offenlegung gemäß § 5 ECG und § 25 MedienG',
   entries: [
-    { label: 'Medieninhaber & Herausgeber', value: '[NAME ODER VEREINSNAME]' },
-    { label: 'Anschrift', value: '[STRASSE HAUSNUMMER], [PLZ] [ORT], Österreich' },
+    { label: 'Medieninhaber & Herausgeber', value: 'Luca Martino, CCS – Cycling Collective Salzburg' },
+    { label: 'Anschrift', value: 'Hildmannplatz 3, 5020 Salzburg, Österreich' },
     { label: 'E-Mail', value: '[E-MAIL-ADRESSE]' },
-    { label: 'ZVR-Zahl', value: '[ZVR-ZAHL]' },
-    { label: 'Vertretungsbefugt', value: '[NAME, FUNKTION]' },
     // TODO: Text prüfen
     { label: 'Inhalt der Website', value: 'Informationen über das Hobby-Radsportteam CCS – Cycling Collective Salzburg.' },
   ],
