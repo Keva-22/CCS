@@ -17,14 +17,14 @@
    OFFENE PLATZHALTER (alles in [eckigen Klammern] muss noch ersetzt werden):
    • [PREIS]               → Preis der Trinkflasche         (siehe: shop)
    • Fahrer                → Namen, Kurzinfos, Fotos        (siehe: riders)
-   • [E-MAIL-ADRESSE]      → fehlt noch im Impressum        (siehe: imprint)
-   • Entwurfstexte        → markiert mit  // TODO: Text prüfen
+   • E-Mail                → fehlt noch im Impressum        (siehe: imprint)
+   • Shop-Texte            → markiert mit  // TODO: Text prüfen
 
    ⚠️ CHECKLISTE VOR DEM ÖFFENTLICHMACHEN (Link teilen, auf Instagram posten …):
-   [ ] IMPRESSUM: E-Mail eintragen und  visible.imprint: true  setzen.
-       Pflicht für jede Website in Österreich (§ 25 MedienG, § 5 ECG) –
-       ohne Impressum drohen Verwaltungsstrafen.
-   [ ] Alle Entwurfstexte (// TODO: Text prüfen) gelesen und angepasst.
+   [x] IMPRESSUM mit Name und Anschrift ist eingeblendet
+       (Pflicht für jede Website in Österreich, § 25 MedienG, § 5 ECG).
+   [ ] E-MAIL im Impressum ergänzen (Pflichtangabe nach § 5 ECG).
+   [x] Texte gelesen und freigegeben (nur die Shop-Texte noch nicht).
    [x] Alle auf den Fotos sind einverstanden, auf der Website zu erscheinen.
    [x] Martino ist einverstanden, dass wir das Bike-Bild und das Werkstattfoto verwenden.
    ===================================================================== */
@@ -54,7 +54,6 @@ export const team = {
    „url“ anpassen, falls die Seite später eine eigene Adresse bekommt (mit / am Ende). */
 export const site = {
   url: 'https://keva-22.github.io/CCS/',
-  // TODO: Text prüfen
   description: 'CCS – Cycling Collective Salzburg: Hobby-Radsportteam aus Salzburg. Cycling. Community. Friendship.',
   previewImageAlt: 'Zwei Fahrer von CCS im Teamtrikot auf einer Landstraße',
 };
@@ -72,7 +71,7 @@ export const links = {
 export const visible = {
   riders: false, // Fahrer: einblenden, sobald Namen, Kurzinfos und Fotos da sind
   shop: false, // Shop: einblenden, sobald Preis und Foto der Trinkflasche da sind
-  imprint: false, // Impressum im Footer – ⚠️ MUSS vor dem Öffentlichmachen auf true (siehe Checkliste oben)
+  imprint: true, // Impressum im Footer: Pflicht, eingeblendet lassen
 };
 
 /* ---------- Menü im Header ----------
@@ -104,23 +103,19 @@ export const hero = {
 /* ---------- 2. Über uns ---------- */
 export const about = {
   title: 'Über uns',
-  // TODO: Text prüfen
   intro:
     'CCS – Cycling Collective Salzburg ist ein Hobby-Radsportteam aus Salzburg. Was uns antreibt, steckt schon in unserem Motto:',
   values: [
     {
       title: 'Cycling.',
-      // TODO: Text prüfen
       text: 'Im Mittelpunkt steht das Rennrad. Wir fahren, weil wir es lieben: gemeinsame Ausfahrten, lange Kilometer, steile Anstiege – mal locker, mal mit Tempo.',
     },
     {
       title: 'Community.',
-      // TODO: Text prüfen
       text: 'CCS gibt es, weil Radfahren zusammen mehr Spaß macht. Wir wollen Menschen zusammenbringen, die dieselbe Leidenschaft teilen, und ein Team sein, in dem man sich gegenseitig motiviert.',
     },
     {
       title: 'Friendship.',
-      // TODO: Text prüfen
       text: 'Aus gemeinsamen Kilometern werden Freundschaften. Unser Ziel: als Team zusammenwachsen, neue Strecken und Rennen gemeinsam erleben und das Collective Schritt für Schritt weiterentwickeln.',
     },
   ],
@@ -150,17 +145,14 @@ export const riders: {
 /* ---------- 4. Bikes & Trikots ---------- */
 export const gear = {
   title: 'Bikes & Trikots',
-  // TODO: Text prüfen
   intro: 'Unser Material und unser Look – daran erkennt man CCS auf der Straße.',
   bike: {
     title: 'Teambikes',
-    // TODO: Text prüfen
     text: 'Unser Teambike: das Martino Veloce Pro One – vom Team-Partner Martino Cycling, im selben Blau-Pink wie unsere Trikots.',
     image: { src: 'images/bike-1.jpg', alt: 'Rennrad Martino Veloce Pro One in Blau und Pink' },
   },
   jersey: {
     title: 'Teamkleidung',
-    // TODO: Text prüfen
     text: 'Unser Teamtrikot in Blau, Weiß und Pink – vorne mit dem CCS-Wappen, hinten mit großem CCS-Schriftzug. Gemeinsame Farben, ein gemeinsamer Auftritt – auf jeder Ausfahrt.',
     image: { src: 'images/jersey-1.jpg', alt: 'Zwei Fahrer von CCS im blau-weiß-pinken Teamtrikot mit ihren Rennrädern' },
   },
@@ -169,7 +161,6 @@ export const gear = {
 /* ---------- 5. Rennen ---------- */
 export const races = {
   title: 'Rennen',
-  // TODO: Text prüfen
   text: 'Einige unserer Fahrer bestreiten ab und zu Hobbyrennen. Dort kannst du uns im CCS-Teamtrikot sehen – halt Ausschau nach uns und feuer uns an!',
 };
 
@@ -196,7 +187,6 @@ export const shop = {
 export const partner = {
   title: 'Partner',
   name: 'Martino Cycling',
-  // TODO: Text prüfen
   text: 'Martino Cycling ist Marke und Teamwerkstatt von CCS und eng mit dem Team verbunden. Hier werden unsere Räder betreut, damit wir sorgenfrei unterwegs sind.',
   buttonLabel: 'Zur Website von Martino Cycling',
   // Werkstattfoto von martino-cycling.at. Ist src leer, zeigt die Sektion nur den Text.
@@ -237,8 +227,7 @@ export const imprint = {
   entries: [
     { label: 'Medieninhaber & Herausgeber', value: 'Luca Martino, CCS – Cycling Collective Salzburg' },
     { label: 'Anschrift', value: 'Hildmannplatz 3, 5020 Salzburg, Österreich' },
-    { label: 'E-Mail', value: '[E-MAIL-ADRESSE]' },
-    // TODO: Text prüfen
+    { label: 'E-Mail', value: '' }, // TODO: E-Mail eintragen. Solange leer, wird die Zeile nicht angezeigt
     { label: 'Inhalt der Website', value: 'Informationen über das Hobby-Radsportteam CCS – Cycling Collective Salzburg.' },
   ],
 };

@@ -35,12 +35,14 @@ export default function Footer() {
             </h2>
             <p className={styles.imprintBasis}>{imprint.legalBasis}</p>
             <dl className={styles.imprintList}>
-              {imprint.entries.map((entry) => (
-                <div key={entry.label}>
-                  <dt>{entry.label}</dt>
-                  <dd>{entry.value}</dd>
-                </div>
-              ))}
+              {imprint.entries
+                .filter((entry) => entry.value)
+                .map((entry) => (
+                  <div key={entry.label}>
+                    <dt>{entry.label}</dt>
+                    <dd>{entry.value}</dd>
+                  </div>
+                ))}
             </dl>
           </section>
         )}
