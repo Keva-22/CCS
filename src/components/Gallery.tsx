@@ -15,27 +15,27 @@ export default function Gallery() {
   }, [openIndex]);
 
   return (
-    <section id="galerie" className="section section--alt" aria-labelledby="galerie-title">
+    <section id="galerie" className={styles.section} aria-labelledby="galerie-title">
       <div className="container">
-        <h2 id="galerie-title" className="section-title">
+        <h2 id="galerie-title" className="display section-title">
           {gallery.title}
         </h2>
-
-        <ul className={styles.grid}>
-          {gallery.images.map((image, i) => (
-            <li key={image.src}>
-              <button
-                type="button"
-                className={styles.thumb}
-                aria-label={`Foto vergrößern: ${image.alt}`}
-                onClick={() => setOpenIndex(i)}
-              >
-                <PlaceholderImage src={image.src} alt={image.alt} className={styles.image} />
-              </button>
-            </li>
-          ))}
-        </ul>
       </div>
+
+      <ul className={styles.row}>
+        {gallery.images.map((image, i) => (
+          <li key={image.src} className={image.format === 'quer' ? styles.landscape : styles.portrait}>
+            <button
+              type="button"
+              className={styles.thumb}
+              aria-label={`Foto vergrößern: ${image.alt}`}
+              onClick={() => setOpenIndex(i)}
+            >
+              <PlaceholderImage src={image.src} alt={image.alt} className={styles.image} />
+            </button>
+          </li>
+        ))}
+      </ul>
 
       {/* Großansicht: schließt per Button, Escape-Taste oder Klick neben das Foto */}
       <dialog

@@ -1,25 +1,23 @@
 .footer {
-  padding-block: 48px;
-  background: var(--color-dark);
+  padding-block: clamp(56px, 6vw, 96px) 40px;
+  background: var(--color-blue);
   color: #ffffff;
 }
 
 .inner {
   display: grid;
-  gap: 24px;
+  gap: 28px 48px;
 }
 
 .motto {
-  font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.1;
+  margin-bottom: clamp(12px, 2vw, 40px);
+  font-size: clamp(2.375rem, 5vw, 4.875rem);
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 28px;
+  gap: 4px 32px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -28,43 +26,30 @@
 .links a {
   display: inline-block;
   padding-block: 8px;
-  font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-decoration: none;
+  text-underline-offset: 6px;
 }
 
 .links a[href]:hover {
-  color: var(--color-accent-light);
+  text-decoration-thickness: 3px;
 }
 
 /* Link ohne Ziel (URL noch Platzhalter) */
 .links a:not([href]) {
-  color: rgba(255, 255, 255, 0.45);
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
 .copyright {
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.7);
+  padding-block: 8px;
+  font-size: 1rem;
 }
 
 /* ---------- Impressum ---------- */
 .imprint {
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 1rem;
   scroll-margin-top: var(--header-height);
-}
-
-.imprintTitle {
-  font-size: 1.25rem;
-  color: #ffffff;
 }
 
 .imprintBasis {
@@ -78,8 +63,7 @@
 }
 
 .imprintList dt {
-  font-weight: 600;
-  color: #ffffff;
+  font-weight: 700;
 }
 
 .imprintList dd {
@@ -89,12 +73,16 @@
 @media (min-width: 768px) {
   .inner {
     grid-template-columns: 1fr auto;
-    align-items: center;
+    align-items: end;
   }
 
-  .imprint,
-  .copyright {
+  .motto,
+  .imprint {
     grid-column: 1 / -1;
+  }
+
+  .imprint {
+    order: 1;
   }
 
   .imprintList {

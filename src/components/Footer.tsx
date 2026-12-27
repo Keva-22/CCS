@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
-        <p className={styles.motto}>{team.motto}</p>
+        <p className={`display ${styles.motto}`}>{team.motto}</p>
 
         <ul className={styles.links}>
           <li>
@@ -30,7 +30,7 @@ export default function Footer() {
 
         {visible.imprint && (
           <section id="impressum" className={styles.imprint} aria-labelledby="impressum-title">
-            <h2 id="impressum-title" className={styles.imprintTitle}>
+            <h2 id="impressum-title" className="subtitle">
               {imprint.title}
             </h2>
             <p className={styles.imprintBasis}>{imprint.legalBasis}</p>

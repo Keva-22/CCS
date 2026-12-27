@@ -6,7 +6,7 @@ export default function Riders() {
   return (
     <section id="fahrer" className="section section--alt" aria-labelledby="fahrer-title">
       <div className="container">
-        <h2 id="fahrer-title" className="section-title">
+        <h2 id="fahrer-title" className="display section-title">
           {riders.title}
         </h2>
 

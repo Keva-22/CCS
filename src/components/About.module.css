@@ -1,22 +1,45 @@
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 16px 64px;
+}
+
+.intro p {
+  flex: 1 1 min(420px, 100%);
+}
+
+/* Die drei Werte aus dem Motto, nach rechts versetzt wie ein Anstieg */
 .values {
+  --step: clamp(0px, calc((100vw - 860px) * 0.16), 110px);
+
   display: grid;
-  gap: 32px;
+  gap: clamp(44px, 5vw, 76px);
+  margin-top: clamp(52px, 6vw, 96px);
 }
 
 .value {
-  padding-top: 20px;
-  border-top: 2px solid var(--color-dark);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 48px;
+}
+
+.value:nth-child(2) {
+  margin-left: var(--step);
+}
+
+.value:nth-child(3) {
+  margin-left: calc(var(--step) * 2);
 }
 
 .valueTitle {
-  margin-bottom: 12px;
-  font-size: clamp(2rem, 5vw, 2.75rem);
-  color: var(--color-accent);
+  font-size: clamp(2.75rem, 6vw, 5.75rem);
+  line-height: 1;
+  color: var(--color-blue);
 }
 
-@media (min-width: 768px) {
-  .values {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-  }
+.valueText {
+  flex: 1 1 min(300px, 100%);
+  max-width: 30em;
 }

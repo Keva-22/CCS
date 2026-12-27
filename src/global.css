@@ -1,29 +1,25 @@
 /* ---------- Farben & Schriften (hier zentral anpassen) ----------
-   Teamfarben aus Logo und Trikot: Pink und Blau auf fast schwarzem Dunkelblau. */
+   Teamfarben vom Trikot: Königsblau ist die Hauptfarbe, Pink der Akzent. */
 :root {
-  --color-dark: #06090e; /* Hintergrundfarbe des Logos */
-  --color-accent: #d41872; /* Team-Pink, etwas dunkler als im Logo, damit weiße Schrift darauf lesbar bleibt */
-  --color-accent-dark: #ad135d; /* Pink beim Darüberfahren */
-  --color-accent-light: #f7499e; /* Pink auf dunklem Hintergrund */
-  --color-blue-light: #51bbe5; /* Hellblau aus dem Logo */
+  --color-text: #0c1738; /* sehr dunkles Blau für Text auf Weiß */
+  --color-blue: #1f45b8; /* Trikotblau */
+  --color-blue-dark: #16338c;
+  --color-pink: #e8267f; /* Pink vom Trikot: Unterstreichungen, Fokusrahmen */
+  --color-accent: #d81b70; /* Pink für Buttons, etwas dunkler, damit weiße Schrift lesbar bleibt */
+  --color-accent-dark: #b3135a;
+  --color-dark: #05070c; /* Hintergrund von „Bikes & Trikots“ */
   --color-bg: #ffffff;
-  --color-bg-alt: #f3f4f6;
-  --color-muted: #4b5563;
+  --color-bg-alt: #e9effb;
+  --color-muted: #46527a;
   --color-placeholder: #d1d5db;
 
-  --font-heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Saira Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
 
-  --header-height: 64px;
-  --container-width: 1200px;
-  --gutter: 16px;
-  --radius: 8px;
-}
-
-@media (min-width: 768px) {
-  :root {
-    --gutter: 32px;
-  }
+  --header-height: 72px;
+  --container-width: 1400px;
+  --gutter: clamp(20px, 3.4vw, 48px);
+  --radius: 6px;
+  --jersey-overlap: clamp(48px, 8vw, 120px); /* so weit ragt das Trikotfoto in „Rennen“ hinein */
 }
 
 /* ---------- Grundlagen ---------- */
@@ -42,14 +38,20 @@ html {
   html {
     scroll-behavior: auto;
   }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
 }
 
 body {
   margin: 0;
   background: var(--color-bg);
-  color: var(--color-dark);
-  font-family: var(--font-body);
-  font-size: 1rem;
+  color: var(--color-text);
+  font-family: var(--font);
+  font-size: 1.1875rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -58,15 +60,11 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  line-height: 1.05;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
 }
 
 p {
   margin: 0;
+  text-wrap: pretty;
 }
 
 img {
@@ -79,8 +77,8 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 3px;
+  outline: 3px solid var(--color-pink);
+  outline-offset: 4px;
 }
 
 /* Seite dahinter nicht scrollen, solange die Foto-Großansicht offen ist */
@@ -97,7 +95,7 @@ html:has(dialog[open]) {
   padding: 10px 16px;
   border-radius: 0 0 var(--radius) var(--radius);
   background: var(--color-bg);
-  color: var(--color-dark);
+  color: var(--color-text);
   font-weight: 600;
 }
 
@@ -108,13 +106,13 @@ html:has(dialog[open]) {
 /* ---------- Layout-Bausteine ---------- */
 .container {
   width: 100%;
-  max-width: calc(var(--container-width) + 2 * var(--gutter));
+  max-width: var(--container-width);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
 .section {
-  padding-block: 64px;
+  padding-block: clamp(72px, 9vw, 136px);
   scroll-margin-top: var(--header-height);
 }
 
@@ -122,51 +120,43 @@ html:has(dialog[open]) {
   background: var(--color-bg-alt);
 }
 
-@media (min-width: 768px) {
-  .section {
-    padding-block: 96px;
-  }
+/* Breite, schräge Schrift wie der CCS-Schriftzug im Logo */
+.display {
+  font-weight: 800;
+  font-style: italic;
+  font-stretch: 125%;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
 }
 
 .section-title {
-  margin-bottom: 32px;
-  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-size: clamp(2.125rem, 4vw, 3.75rem);
 }
 
-.section-title::before {
-  content: '';
-  display: block;
-  width: 56px;
-  height: 5px;
-  margin-bottom: 14px;
-  /* Farbverlauf Hellblau → Pink wie im Logo */
-  background: linear-gradient(90deg, var(--color-blue-light), var(--color-accent-light));
+.subtitle {
+  font-size: clamp(1.625rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  font-stretch: 112%;
+  line-height: 1.15;
 }
 
 .lead {
-  max-width: 62ch;
-  margin-bottom: 40px;
-  font-size: 1.125rem;
-  color: var(--color-muted);
+  max-width: 34em;
+  font-size: clamp(1.25rem, 1.7vw, 1.5625rem);
+  line-height: 1.5;
 }
 
 /* ---------- Button ---------- */
 .button {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 12px 28px;
-  border-radius: 999px;
+  min-height: 56px;
+  padding: 6px 28px;
+  border-radius: var(--radius);
   background: var(--color-accent);
   color: #ffffff;
-  font-family: var(--font-heading);
-  font-size: 1.125rem;
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.04em;
-  text-align: center;
-  text-transform: uppercase;
+  line-height: 1.25;
   text-decoration: none;
   transition: background-color 0.2s ease;
 }

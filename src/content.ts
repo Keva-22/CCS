@@ -17,6 +17,7 @@
    OFFENE PLATZHALTER (alles in [eckigen Klammern] muss noch ersetzt werden):
    • [PREIS]               → Preis der Trinkflasche         (siehe: shop)
    • Fahrer                → Namen, Kurzinfos, Fotos        (siehe: riders)
+   • Werkstattfoto         → Foto von Martino Cycling       (siehe: partner)
    • Impressum             → Name, Anschrift, E-Mail …      (siehe: imprint)
    • Entwurfstexte        → markiert mit  // TODO: Text prüfen
 
@@ -33,6 +34,12 @@ export type Rider = {
   name: string; // leer lassen → Karte zeigt „Fahrer folgt bald“
   info: string; // Kurzinfo, z. B. Lieblingsstrecke oder Rad
   photo: string; // Pfad ab public/, z. B. 'images/rider-1.jpg'
+};
+
+export type GalleryImage = {
+  src: string;
+  format: 'quer' | 'hoch';
+  alt: string;
 };
 
 /* ---------- Team ---------- */
@@ -83,7 +90,7 @@ export const navigation = [
 
 /* ---------- Logo (links oben im Header) ---------- */
 export const logo = {
-  src: 'images/logo.jpg',
+  src: 'images/logo.png', // PNG mit durchsichtigem Hintergrund
   alt: 'Logo von CCS – Cycling Collective Salzburg',
 };
 
@@ -91,7 +98,7 @@ export const logo = {
 export const hero = {
   background: {
     src: 'images/hero.jpg',
-    alt: 'Vier Fahrer von CCS im Teamtrikot, von hinten fotografiert, auf einer Landstraße',
+    alt: 'Zwei Fahrer von CCS im Teamtrikot nebeneinander auf einer Landstraße, von hinten fotografiert',
   },
 };
 
@@ -146,20 +153,18 @@ export const gear = {
   title: 'Bikes & Trikots',
   // TODO: Text prüfen
   intro: 'Unser Material und unser Look – daran erkennt man CCS auf der Straße.',
-  items: [
-    {
-      title: 'Teambikes',
-      // TODO: Text prüfen
-      text: 'Unser Teambike: das Martino Veloce Pro One – vom Team-Partner Martino Cycling, im selben Blau-Pink wie unsere Trikots.',
-      image: { src: 'images/bike-1.jpg', alt: 'Rennrad Martino Veloce Pro One in Blau und Pink' },
-    },
-    {
-      title: 'Teamkleidung',
-      // TODO: Text prüfen
-      text: 'Unser Teamtrikot in Blau, Weiß und Pink – vorne mit dem CCS-Wappen, hinten mit großem CCS-Schriftzug. Gemeinsame Farben, ein gemeinsamer Auftritt – auf jeder Ausfahrt.',
-      image: { src: 'images/jersey-1.jpg', alt: 'Zwei Fahrer von CCS im blau-weiß-pinken Teamtrikot mit ihren Rennrädern' },
-    },
-  ],
+  bike: {
+    title: 'Teambikes',
+    // TODO: Text prüfen
+    text: 'Unser Teambike: das Martino Veloce Pro One – vom Team-Partner Martino Cycling, im selben Blau-Pink wie unsere Trikots.',
+    image: { src: 'images/bike-1.jpg', alt: 'Rennrad Martino Veloce Pro One in Blau und Pink' },
+  },
+  jersey: {
+    title: 'Teamkleidung',
+    // TODO: Text prüfen
+    text: 'Unser Teamtrikot in Blau, Weiß und Pink – vorne mit dem CCS-Wappen, hinten mit großem CCS-Schriftzug. Gemeinsame Farben, ein gemeinsamer Auftritt – auf jeder Ausfahrt.',
+    image: { src: 'images/jersey-1.jpg', alt: 'Zwei Fahrer von CCS im blau-weiß-pinken Teamtrikot mit ihren Rennrädern' },
+  },
 };
 
 /* ---------- 5. Rennen ---------- */
@@ -195,16 +200,27 @@ export const partner = {
   // TODO: Text prüfen
   text: 'Martino Cycling ist Marke und Teamwerkstatt von CCS und eng mit dem Team verbunden. Hier werden unsere Räder betreut, damit wir sorgenfrei unterwegs sind.',
   buttonLabel: 'Zur Website von Martino Cycling',
+  // Werkstattfoto: als partner-1.jpg in public/images/ legen und hier 'images/partner-1.jpg' eintragen.
+  // Solange src leer ist, zeigt die Sektion nur den Text.
+  image: { src: '', alt: 'Werkstatt von Martino Cycling' },
 };
 
-/* ---------- 8. Galerie ---------- */
-export const gallery = {
+/* ---------- 8. Galerie ----------
+   Weiteres Foto: als gallery-4.jpg usw. in public/images/ legen und hier eine Zeile ergänzen.
+   format: 'quer' für Querformat, 'hoch' für Hochformat. */
+export const gallery: {
+  title: string;
+  images: GalleryImage[];
+} = {
   title: 'Galerie',
   images: [
-    // Weiteres Foto: als gallery-4.jpg usw. in public/images/ legen und hier eine Zeile ergänzen.
-    { src: 'images/gallery-1.jpg', alt: 'Fahrer von CCS mit ihren Rennrädern auf einem Dorfplatz' },
-    { src: 'images/gallery-2.jpg', alt: 'Kaffeepause von CCS: Selfie mit Fahrern im Teamtrikot' },
-    { src: 'images/gallery-3.jpg', alt: 'Zwei Fahrer von CCS im Teamtrikot nebeneinander auf einer Landstraße, von hinten fotografiert' },
+    { src: 'images/gallery-1.jpg', format: 'quer', alt: 'Fahrer von CCS mit ihren Rennrädern auf einem Dorfplatz' },
+    { src: 'images/gallery-2.jpg', format: 'hoch', alt: 'Kaffeepause von CCS: Selfie mit Fahrern im Teamtrikot' },
+    {
+      src: 'images/gallery-3.jpg',
+      format: 'hoch',
+      alt: 'Vier Fahrer von CCS im Teamtrikot, von hinten fotografiert, auf einer Landstraße',
+    },
   ],
 };
 

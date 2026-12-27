@@ -1,24 +1,78 @@
-.grid {
+.gear {
+  padding-bottom: 0;
+  background: var(--color-dark);
+  color: #ffffff;
+}
+
+.lead {
+  margin-top: 14px;
+  color: #d3dbee;
+}
+
+.text {
+  max-width: 30em;
+}
+
+.text p {
+  margin-top: 14px;
+  color: #e6ebf7;
+}
+
+/* ---------- Bike: groß, läuft an allen Seiten weich ins Schwarz aus ---------- */
+.bike {
   display: grid;
-  gap: 40px;
+  align-items: center;
+  margin-top: -8px;
 }
 
-.image {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  margin-bottom: 20px;
-  border-radius: var(--radius);
+.bikeImage {
+  --fade-x: linear-gradient(90deg, transparent, #000 14%, #000 78%, transparent);
+  --fade-y: linear-gradient(180deg, transparent, #000 30%, #000 84%, transparent);
+
+  width: calc(100% + 20px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 796 / 700;
+  margin-left: -20px;
   object-fit: cover;
+  -webkit-mask-image: var(--fade-x), var(--fade-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade-x), var(--fade-y);
+  mask-composite: intersect;
 }
 
-.title {
-  margin-bottom: 8px;
-  font-size: 2rem;
+/* ---------- Trikot: Foto ragt in die Sektion „Rennen“ hinein ---------- */
+.jersey {
+  display: grid;
+  align-items: center;
+  gap: 36px 72px;
+  margin-top: clamp(24px, 3vw, 48px);
 }
 
-@media (min-width: 768px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 32px;
+.jerseyImage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: calc(-1 * var(--jersey-overlap));
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+@media (min-width: 860px) {
+  .bike {
+    grid-template-columns: 1.7fr 1fr;
+    gap: 40px;
+  }
+
+  .bikeImage {
+    --bleed: clamp(60px, 8vw, 140px);
+
+    width: calc(100% + var(--bleed));
+    margin-left: calc(-1 * var(--bleed));
+  }
+
+  .jersey {
+    grid-template-columns: 1fr 1fr;
   }
 }

@@ -1,34 +1,44 @@
+/* Liegt über dem Startbild: oben durchsichtig, beim Scrollen blau und niedriger */
 .header {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 100;
-  background: var(--color-dark);
+  padding-top: 28px;
   color: #ffffff;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: padding 0.2s ease, background-color 0.2s ease;
+}
+
+.solid {
+  padding-top: 0;
+  background: var(--color-blue);
 }
 
 .inner {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 24px;
+}
+
+.solid .inner {
+  align-items: center;
   height: var(--header-height);
 }
 
-/* ---------- Marke links ---------- */
+/* ---------- Wappen links ---------- */
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
+  flex-shrink: 0;
 }
 
-/* Teamlogo */
 .logo {
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  border-radius: 6px;
-  object-fit: cover;
+  width: clamp(58px, 5.6vw, 80px);
+  height: auto;
+  aspect-ratio: 312 / 400;
+  transition: width 0.2s ease;
+}
+
+.solid .logo {
+  width: 44px;
 }
 
 /* Platzhalter ohne Beschriftung (zu klein) */
@@ -37,27 +47,17 @@ div.logo {
   font-size: 0;
 }
 
-.brandLong {
-  display: none;
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
-}
-
 /* ---------- Burger-Button (Mobile) ---------- */
 .burger {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin-right: -10px;
+  width: 52px;
+  height: 52px;
   padding: 0;
   border: 0;
-  background: transparent;
+  border-radius: var(--radius);
+  background: var(--color-blue);
   color: inherit;
   cursor: pointer;
 }
@@ -66,8 +66,8 @@ div.logo {
 .burgerIcon::before,
 .burgerIcon::after {
   display: block;
-  width: 24px;
-  height: 2px;
+  width: 26px;
+  height: 3px;
   background: currentColor;
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
@@ -110,9 +110,9 @@ div.logo {
   top: 100%;
   left: 0;
   right: 0;
-  background: var(--color-dark);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  max-height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+  background: var(--color-blue);
 }
 
 .nav.open {
@@ -121,31 +121,33 @@ div.logo {
 
 .list {
   margin: 0;
-  padding: 8px 0 16px;
+  padding: 0 0 20px;
   list-style: none;
 }
 
 .link {
   display: block;
-  padding: 12px var(--gutter);
-  font-family: var(--font-heading);
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  padding: 10px var(--gutter);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.5;
   text-decoration: none;
 }
 
+/* Aktuelle Sektion und Hover: pinke Linie unter dem Text */
 .link:hover,
 .link[aria-current] {
-  color: var(--color-accent-light);
+  text-decoration: underline;
+  text-decoration-color: var(--color-pink);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
 }
 
 /* Abgedunkelte Fläche unter dem offenen Menü */
 .backdrop {
   position: fixed;
   inset: var(--header-height) 0 0 0;
-  background: rgba(6, 9, 14, 0.6);
+  background: rgba(5, 7, 12, 0.6);
 }
 
 /* Seite dahinter nicht scrollen, solange das Klappmenü offen ist */
@@ -165,49 +167,19 @@ div.logo {
   .nav {
     display: block;
     position: static;
+    overflow: visible;
     background: none;
-    border: 0;
-    box-shadow: none;
   }
 
   .list {
     display: flex;
-    gap: 28px;
+    gap: clamp(20px, 2.5vw, 36px);
     padding: 0;
   }
 
   .link {
-    position: relative;
-    padding: 6px 0;
-    font-size: 1.05rem;
-    color: rgba(255, 255, 255, 0.85);
-  }
-
-  .link::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--color-blue-light), var(--color-accent-light));
-    transform: scaleX(0);
-    transition: transform 0.2s ease;
-  }
-
-  .link:hover,
-  .link[aria-current] {
-    color: #ffffff;
-  }
-
-  .link:hover::after,
-  .link[aria-current]::after {
-    transform: scaleX(1);
-  }
-}
-
-@media (min-width: 1200px) {
-  .brandLong {
-    display: inline;
+    padding: 10px 0;
+    font-size: 1.125rem;
+    font-weight: 600;
   }
 }

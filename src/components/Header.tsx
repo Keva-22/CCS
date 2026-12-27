@@ -11,6 +11,8 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   // Sektion, die gerade im Bild ist → ihr Menüpunkt wird hervorgehoben
   const [activeId, setActiveId] = useState('');
+  // Ganz oben ist der Header durchsichtig (Foto scheint durch), beim Scrollen wird er blau
+  const [scrolled, setScrolled] = useState(false);
 
   // Menü mit der Escape-Taste schließen
   useEffect(() => {
@@ -32,6 +34,7 @@ export default function Header() {
       const reached = sections.filter((section) => section.getBoundingClientRect().top <= line);
       const current = atPageEnd ? sections[sections.length - 1] : reached[reached.length - 1];
       setActiveId(current?.id ?? '');
+      setScrolled(window.scrollY > 24);
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
@@ -45,11 +48,10 @@ export default function Header() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${scrolled || menuOpen ? styles.solid : ''}`}>
       <div className={`container ${styles.inner}`}>
         <a href="#start" className={styles.brand} onClick={closeMenu} aria-label={`${team.name} – zum Seitenanfang`}>
           <PlaceholderImage src={logo.src} alt={logo.alt} className={styles.logo} priority />
-          <span className={styles.brandLong}>{team.name.replace(`${team.shortName} – `, '')}</span>
         </a>
 
         <button

@@ -1,9 +1,11 @@
+.lead {
+  margin-top: 14px;
+}
+
 .product {
   display: grid;
-  overflow: hidden;
-  border-radius: var(--radius);
+  margin-top: clamp(28px, 3vw, 44px);
   background: var(--color-bg);
-  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.08);
 }
 
 .product + .product {
@@ -25,11 +27,13 @@
 }
 
 .name {
-  font-size: 2rem;
+  font-size: clamp(1.625rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  font-stretch: 112%;
+  line-height: 1.15;
 }
 
 .price {
-  font-family: var(--font-heading);
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--color-accent);

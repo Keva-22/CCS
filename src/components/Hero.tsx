@@ -8,21 +8,10 @@ export default function Hero() {
       <PlaceholderImage src={hero.background.src} alt={hero.background.alt} className={styles.bg} priority />
 
       <div className={`container ${styles.content}`}>
-        <h1 id="hero-title" className={styles.title}>
+        <h1 id="hero-title" className={`display ${styles.title}`}>
           {team.name}
         </h1>
-        <p className={styles.motto}>
-          {/* Punkte im Motto in Akzentfarbe */}
-          {team.motto.split(/(\.)/).map((part, i) =>
-            part === '.' ? (
-              <span key={i} className={styles.dot}>
-                .
-              </span>
-            ) : (
-              part
-            ),
-          )}
-        </p>
+        <p className={styles.motto}>{team.motto}</p>
       </div>
     </section>
   );

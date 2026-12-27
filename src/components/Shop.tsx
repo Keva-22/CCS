@@ -6,10 +6,10 @@ export default function Shop() {
   return (
     <section id="shop" className="section section--alt" aria-labelledby="shop-title">
       <div className="container">
-        <h2 id="shop-title" className="section-title">
+        <h2 id="shop-title" className="display section-title">
           {shop.title}
         </h2>
-        <p className="lead">{shop.intro}</p>
+        <p className={`lead ${styles.lead}`}>{shop.intro}</p>
 
         {shop.products.map((product) => (
           <article key={product.name} className={styles.product}>

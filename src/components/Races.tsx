@@ -1,14 +1,15 @@
 import { races } from '../content';
+import { noBreak } from '../noBreak';
 import styles from './Races.module.css';
 
 export default function Races() {
   return (
-    <section id="rennen" className={`section ${styles.races}`} aria-labelledby="rennen-title">
-      <div className={`container ${styles.inner}`}>
-        <h2 id="rennen-title" className="section-title">
+    <section id="rennen" className={styles.races} aria-labelledby="rennen-title">
+      <div className="container">
+        <h2 id="rennen-title" className="display section-title">
           {races.title}
         </h2>
-        <p className={styles.text}>{races.text}</p>
+        <p className={styles.text}>{noBreak(races.text)}</p>
       </div>
     </section>
   );

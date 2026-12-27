@@ -1,22 +1,16 @@
-/* Dunkles Band als Kontrast zwischen den hellen Sektionen */
+/* Trikotblau mit den Pinselstrichen vom Teamtrikot */
 .races {
-  background: var(--color-dark);
+  padding-top: calc(var(--jersey-overlap) + 64px);
+  padding-bottom: clamp(330px, 30vw, 560px);
+  scroll-margin-top: calc(var(--header-height) - var(--jersey-overlap));
+  background: url('../assets/trikot-striche.svg') right bottom / max(100%, 860px) auto no-repeat var(--color-blue);
   color: #ffffff;
 }
 
 .text {
-  max-width: 40ch;
-  font-family: var(--font-heading);
-  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  max-width: 21em;
+  margin-top: 22px;
+  font-size: clamp(1.5rem, 2.7vw, 2.625rem);
   font-weight: 600;
-  line-height: 1.25;
-}
-
-@media (min-width: 960px) {
-  .inner {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    align-items: start;
-    gap: 48px;
-  }
+  line-height: 1.32;
 }

@@ -1,10 +1,47 @@
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin: 0;
-  padding: 0;
+.section {
+  scroll-margin-top: calc(var(--header-height) + 48px);
+}
+
+/* Fotoreihe über die ganze Breite: Alle Fotos einer Reihe sind gleich hoch,
+   weil sie im Verhältnis ihres Formats wachsen. */
+.row {
+  --gap: clamp(8px, 1vw, 16px);
+  --unit: 27vw;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  margin: clamp(28px, 3vw, 44px) 0 0;
+  padding: 0 var(--gap) var(--gap);
   list-style: none;
+}
+
+.landscape {
+  --ratio: 1.3333;
+}
+
+.portrait {
+  --ratio: 0.8;
+}
+
+.row li {
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--unit));
+  max-width: calc(var(--ratio) * var(--unit) * 1.6); /* einzelnes Foto in der letzten Reihe wird nicht riesig */
+}
+
+/* Handy: Querformat über die ganze Breite, Hochformat zu zweit nebeneinander */
+@media (max-width: 599px) {
+  .row li {
+    max-width: none;
+  }
+
+  .row .landscape {
+    flex-basis: 100%;
+  }
+
+  .row .portrait {
+    flex: 1 1 calc(50% - var(--gap));
+  }
 }
 
 /* Vorschaubild ist ein Button → öffnet die Großansicht */
@@ -13,34 +50,14 @@
   width: 100%;
   padding: 0;
   border: 0;
-  border-radius: var(--radius);
   background: none;
   cursor: zoom-in;
 }
 
 .image {
   width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: var(--radius);
+  aspect-ratio: var(--ratio);
   object-fit: cover;
-}
-
-/* Mobile: bei ungerader Fotoanzahl ist das erste Foto doppelt breit (keine Lücke) */
-@media (max-width: 767px) {
-  .grid li:first-child:nth-last-child(odd) {
-    grid-column: span 2;
-  }
-
-  .grid li:first-child:nth-last-child(odd) .image {
-    aspect-ratio: 4 / 3;
-  }
-}
-
-@media (min-width: 768px) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
 }
 
 /* ---------- Großansicht ---------- */
@@ -54,14 +71,13 @@
 }
 
 .lightbox::backdrop {
-  background: rgba(6, 9, 14, 0.92);
+  background: rgba(5, 7, 12, 0.92);
 }
 
 .large {
   max-width: calc(100vw - 32px);
   max-height: calc(100vh - 32px);
   max-height: calc(100dvh - 32px);
-  border-radius: var(--radius);
 }
 
 /* Platzhalter, falls die Bilddatei fehlt */

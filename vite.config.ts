@@ -1,6 +1,6 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { hero, links, site, team } from './src/content';
+import { hero, links, site, team } from './src/content.ts';
 
 // Setzt Titel, Beschreibung und Link-Vorschau aus src/content.ts in index.html ein
 // (Platzhalter %…%), damit auch diese Angaben nur an einer Stelle stehen.
